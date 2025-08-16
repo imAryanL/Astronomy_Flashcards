@@ -1,0 +1,235 @@
+.card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 2px;
+    box-shadow: 0 0 5px 2px #0000004d;
+    transform-style: preserve-3d;
+    font-weight: 700;
+    height: 290px;
+    width: 550px;
+    margin: 15px auto;
+    cursor: pointer;
+    perspective: 1000px;
+    position: relative;
+    background: transparent;
+}
+
+.card:hover {
+    box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+}
+
+.card.flipped {
+    --rotate-X: 180deg;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    background: transparent;
+}
+
+.card.flipped .card-inner {
+    transform: rotateX(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #1e222a, #2c3440);  /* Space grey gradient */
+    border-radius: 10px;
+    padding: 20px;
+    box-sizing: border-box;
+    color: #ffffff;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-back {
+    transform: rotateX(180deg);
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-front p, .card-back p {
+    margin: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    text-align: center;
+}
+
+
+
+
+.card-image {
+  max-width: 100px;
+  max-height: 100px;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-top: 5px;
+}
+
+.difficulty-indicator {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9em;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.difficulty-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.easy .difficulty-color {
+    background: #23ff7e;
+}
+
+.medium .difficulty-color {
+    background: #ffc76c;
+}
+
+.hard .difficulty-color {
+    background: #e01701;
+}
+
+/* Add these at the end of the file */
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px; /* Reduced from 20px to bring elements closer */
+}
+
+.guess-container {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+  margin-top: -10px; /* Changed from positive to negative margin to move up */
+  padding: 10px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Remove the background and shadow from container */
+.guess-container.correct,
+.guess-container.incorrect {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Add color feedback to input only */
+.guess-container.correct .guess-input {
+  box-shadow: 0 0 20px rgba(38, 255, 0, 0.5);
+  border-color: rgba(46, 204, 113, 0.5);
+  background: rgba(46, 204, 113, 0.1);
+}
+
+.guess-container.incorrect .guess-input {
+  box-shadow: 0 0 20px rgba(255, 25, 0, 0.5);
+  border-color: rgba(231, 76, 60, 0.5);
+  background: rgba(231, 76, 60, 0.1);
+}
+
+.guess-input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 1em;
+  height: 42px;
+}
+
+.guess-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.guess-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.5);
+}
+
+.guess-submit {
+  padding: 20px;
+  height: 42px; /* Match input height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(145deg, #1e222a, #2c3440);
+  color: white;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.guess-submit:hover {
+  background: linear-gradient(145deg, #1e222a, #2c3440);
+  box-shadow: 0 0 20px rgba(52, 152, 219, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Remove the previous card-container color classes */
+.card-container.correct .card,
+.card-container.incorrect .card {
+  box-shadow: none;
+}
+
+.button-container {
+  margin-top: 10px;
+}
+
+.card-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.master-button {
+  padding: 8px 16px;
+  background: linear-gradient(145deg, #2c3e50, #3498db);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9em;
+}
+
+.master-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px rgba(52, 152, 219, 0.6);
+}
+
+.stats-container {
+  display: flex;
+  gap: 20px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
